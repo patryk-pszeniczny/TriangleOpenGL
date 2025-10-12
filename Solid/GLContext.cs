@@ -13,43 +13,53 @@ namespace Solid
     {
         public GLView View;
         public Point Rotation;
+        public bool IsInited;
         IntPtr HDC;
         IntPtr HRC;
         public IntPtr Handle {
             get
             {
-                if(HRC == IntPtr.Zero)
+                if(this.HRC == IntPtr.Zero)
                 {
-                    HDC = View.CreateGraphics().GetHdc();
+                    this.HDC = View.CreateGraphics().GetHdc();
                     var pfd = new Win32.PIXELFORMATDESCRIPTOR();
-                    var index = Win32.ChoosePixelFormat(HDC, pfd);
-                    Win32.SetPixelFormat(HDC, index, pfd);
+                    var index = Win32.ChoosePixelFormat(this.HDC, pfd);
+                    Win32.SetPixelFormat(this.HDC, index, pfd);
 
-                    HRC = Win32.wglCreateContext(HDC);
+                    this.HRC = Win32.wglCreateContext(this.HDC);
                 }
                 return HRC;
             }
         }
         public void DrawView()
         {
-            if(Handle != IntPtr.Zero)
+            if(this.Handle != IntPtr.Zero)
             {
-                Win32.wglMakeCurrent(HDC, HRC);
+                Win32.wglMakeCurrent(this.HDC, this.HRC);
 
-                var vp = View.ClientRectangle;
+                var vp = this.View.ClientRectangle;
                
 
                 OpenGL.glViewport(vp.Left, vp.Top, vp.Width, vp.Height);
 
-                var bg = View.BackColor;
+                var bg = this.View.BackColor;
                 OpenGL.glClearColor(bg.R/255f, bg.G/255f, bg.B/255f, 1);
                 OpenGL.glClear(OpenGL.GL_COLOR_BUFFER_BIT | OpenGL.GL_DEPTH_BUFFER_BIT);
 
-                DrawScene();
-                Win32.SwapBuffers(HDC);
+                this.Init();
+                this.DrawScene();
+                Win32.SwapBuffers(this.HDC);
             }
         }
-
+        void Init()
+        {
+            if (!this.IsInited)
+            {
+                OpenGL.glEnable(OpenGL.GL_DEPTH_TEST);
+                OpenGL.glPolygonMode(OpenGL.GL_FRONT_AND_BACK, OpenGL.GL_LINE);
+                this.IsInited = true;
+            }
+        }
         private void DrawScene()
         {
            
@@ -57,17 +67,18 @@ namespace Solid
             OpenGL.glColor3f(1f, 0f, 0f);
             OpenGL.glLoadIdentity();
 
-            OpenGL.glRotated(Rotation.Y, 0, 1, 0);
-            OpenGL.glRotated(Rotation.X, 1, 0, 0);
+            OpenGL.glRotated(this.Rotation.Y, 0, 1, 0);
+            OpenGL.glRotated(this.Rotation.X, 1, 0, 0);
 
             OpenGL.glScaled(0.5, 0.5, 0.5);
 
-            DrawCircle();
+            this.DrawCircle();
         }
         void DrawCircle()
         {
-            var n = 10;
+            var n = 100;
             var alpha = 2 * Math.PI / n;
+
             OpenGL.glBegin(OpenGL.GL_TRIANGLES);
             for(var i = 0; i < n; i++)
             {
