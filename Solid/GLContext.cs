@@ -72,19 +72,40 @@ namespace Solid
 
             OpenGL.glScaled(0.5, 0.5, 0.5);
 
-            this.DrawCircle();
+            this.DrawCone();
         }
         void DrawCircle()
         {
-            var n = 100;
+            var n = 50;
             var alpha = 2 * Math.PI / n;
 
-            OpenGL.glBegin(OpenGL.GL_TRIANGLES);
-            for(var i = 0; i < n; i++)
+            OpenGL.glBegin(OpenGL.GL_TRIANGLE_FAN);
+            OpenGL.glVertex3f(0, 0, 0);
+            for (var i = 0; i <= n; i++)
             {
-                OpenGL.glVertex3f(0, 0, 0);
                 OpenGL.glVertex3d(Math.Cos(i * alpha), Math.Sin(i * alpha), 0);
-                OpenGL.glVertex3d(Math.Cos((i + 1) * alpha), Math.Sin((i + 1) * alpha), 0);
+            }
+            OpenGL.glEnd();
+        }
+        void DrawCone()
+        {
+            var n = 50;
+            var alpha = 2 * Math.PI / n;
+
+            OpenGL.glBegin(OpenGL.GL_TRIANGLE_FAN);
+            OpenGL.glVertex3f(0, 0, 0);
+            for (var i = 0; i <= n; i++)
+            {
+                OpenGL.glVertex3d(Math.Cos(i * alpha), Math.Sin(i * alpha), 0);
+            }
+            OpenGL.glEnd();
+
+            OpenGL.glBegin(OpenGL.GL_TRIANGLE_FAN);
+
+            OpenGL.glVertex3f(0, 0, 1);
+            for (var i = 0; i <= n; i++)
+            {
+                OpenGL.glVertex3d(Math.Cos(i * alpha), Math.Sin(i * alpha), 0);
             }
             OpenGL.glEnd();
         }
