@@ -154,8 +154,8 @@ namespace Solid
 
                 double y1 = Math.Sin(phi1);
                 double y2 = Math.Sin(phi2);
-                double rc1 = Math.Cos(phi1);
-                double rc2 = Math.Cos(phi2);
+                double r1 = Math.Cos(phi1);
+                double r2 = Math.Cos(phi2);
 
                 OpenGL.glBegin(OpenGL.GL_TRIANGLE_STRIP);
                 for (int w = 0; w <= n * 2; w++)
@@ -164,10 +164,10 @@ namespace Solid
                     double ct = Math.Cos(theta);
                     double st = Math.Sin(theta);
 
-                    double x1 = rc1 * ct;
-                    double z1 = rc1 * st;
-                    double x2 = rc2 * ct;
-                    double z2 = rc2 * st;
+                    double x1 = r1 * ct;
+                    double z1 = r1 * st;
+                    double x2 = r2 * ct;
+                    double z2 = r2 * st;
 
                     OpenGL.glVertex3d(x1, y1, z1);
                     OpenGL.glVertex3d(x2, y2, z2);
