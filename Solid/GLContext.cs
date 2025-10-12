@@ -73,7 +73,7 @@ namespace Solid
 
             OpenGL.glScaled(0.5, 0.5, 0.5);
 
-            this.DrawCone();
+            this.DrawCylinder();
         }
         void DrawCircle()
         {
@@ -110,5 +110,37 @@ namespace Solid
             }
             OpenGL.glEnd();
         }
+        void DrawCylinder()
+        {
+            var n = 50;
+            var alpha = 2 * Math.PI / n;
+
+            OpenGL.glBegin(OpenGL.GL_TRIANGLE_FAN);
+            OpenGL.glVertex3f(0, 0, -1);
+            for (var i = 0; i <= n; i++)
+            {
+                OpenGL.glVertex3d(Math.Cos(i * alpha), Math.Sin(i * alpha), -1);
+            }
+            OpenGL.glEnd();
+
+            OpenGL.glBegin(OpenGL.GL_TRIANGLE_FAN);
+
+            OpenGL.glVertex3f(0, 0, 1);
+            for (var i = n; i >= 0; i--)
+            {
+                OpenGL.glVertex3d(Math.Cos(i * alpha), Math.Sin(i * alpha), 1);
+            }
+            OpenGL.glEnd();
+            OpenGL.glBegin(OpenGL.GL_TRIANGLE_STRIP);
+            for(var i = 0; i <= n; i++)
+            {
+                double cos = Math.Cos(i * alpha);
+                double sin = Math.Sin(i * alpha);
+                OpenGL.glVertex3d(cos, sin, -1);
+                OpenGL.glVertex3d(cos, sin, 1);
+            }
+            OpenGL.glEnd();
+        }
+
     }
 }
