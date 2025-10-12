@@ -73,7 +73,10 @@ namespace Solid
 
             OpenGL.glScaled(0.5, 0.5, 0.5);
 
-            this.DrawCylinder();
+            //this.DrawCircle(); //Koło
+            //this.DrawCone(); //Stożek
+            //this.DrawCylinder(); //Walec
+            this.DrawSphere(); //Kula
         }
         void DrawCircle()
         {
@@ -140,6 +143,40 @@ namespace Solid
                 OpenGL.glVertex3d(cos, sin, 1);
             }
             OpenGL.glEnd();
+        }
+        void DrawSphere()
+        {
+            int stacks = 24;
+            int slices = 48; 
+            double r = 1.0;
+
+            for (int i = 0; i < stacks; i++)
+            {
+                double phi1 = Math.PI * (-0.5 + (double)i / stacks);
+                double phi2 = Math.PI * (-0.5 + (double)(i + 1) / stacks);
+
+                double y1 = Math.Sin(phi1);
+                double y2 = Math.Sin(phi2);
+                double rc1 = Math.Cos(phi1);
+                double rc2 = Math.Cos(phi2);
+
+                OpenGL.glBegin(OpenGL.GL_TRIANGLE_STRIP);
+                for (int j = 0; j <= slices; j++)
+                {
+                    double theta = 2.0 * Math.PI * j / slices;
+                    double ct = Math.Cos(theta);
+                    double st = Math.Sin(theta);
+
+                    double x1 = rc1 * ct;
+                    double z1 = rc1 * st;
+                    double x2 = rc2 * ct;
+                    double z2 = rc2 * st;
+
+                    OpenGL.glVertex3d(r * x1, r * y1, r * z1);
+                    OpenGL.glVertex3d(r * x2, r * y2, r * z2);
+                }
+                OpenGL.glEnd();
+            }
         }
 
     }
