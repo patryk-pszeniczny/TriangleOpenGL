@@ -28,8 +28,8 @@ namespace Solid
             if(e.Button == MouseButtons.Left)
             {
                 var rot = glView1.Context.Rotation;
-                rot.Y += 100 * (e.X - StartPos.X) / Width;
-                rot.X += 100 * (e.Y - StartPos.Y) / Height;
+                rot.Y += 180 * (e.X - StartPos.X) / Width;
+                rot.X += 180 * (e.Y - StartPos.Y) / Height;
                 glView1.Context.Rotation = rot;
                 StartPos = e .Location;
                 glView1.Invalidate();

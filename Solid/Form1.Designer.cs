@@ -33,7 +33,7 @@
             // 
             // glView1
             // 
-            this.glView1.Location = new System.Drawing.Point(226, 47);
+            this.glView1.Location = new System.Drawing.Point(12, 47);
             this.glView1.Name = "glView1";
             this.glView1.Size = new System.Drawing.Size(366, 330);
             this.glView1.TabIndex = 0;
@@ -44,6 +44,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.glView1);
             this.Name = "Form1";

@@ -61,6 +61,9 @@ namespace Solid
             OpenGL.glRotated(Rotation.X, 1, 0, 0);
 
             OpenGL.glScaled(0.5, 0.5, 0.5);
+        }
+        void DrawTriangle()
+        {
             OpenGL.glBegin(OpenGL.GL_TRIANGLES);
 
 
@@ -68,8 +71,16 @@ namespace Solid
             OpenGL.glVertex3f(1, -1, 0);
             OpenGL.glVertex3f(0, 1, 0);
             OpenGL.glEnd();
-            
+        }
+        void DrawCircle()
+        {
+            var n = 10;
+            var alfa = 2 * Math.PI / n;
+            OpenGL.glBegin(OpenGL.GL_TRIANGLES);
+            for(var i = 0; i < n; i++)
+            {
 
+            }
         }
     }
 }
