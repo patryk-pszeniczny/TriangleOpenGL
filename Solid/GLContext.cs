@@ -56,6 +56,7 @@ namespace Solid
             if (!this.IsInited)
             {
                 OpenGL.glEnable(OpenGL.GL_DEPTH_TEST);
+                OpenGL.glEnable(OpenGL.GL_CULL_FACE);
                 OpenGL.glPolygonMode(OpenGL.GL_FRONT_AND_BACK, OpenGL.GL_LINE);
                 this.IsInited = true;
             }
@@ -103,7 +104,7 @@ namespace Solid
             OpenGL.glBegin(OpenGL.GL_TRIANGLE_FAN);
 
             OpenGL.glVertex3f(0, 0, 1);
-            for (var i = 0; i <= n; i++)
+            for (var i = n; i >= 0; i--)
             {
                 OpenGL.glVertex3d(Math.Cos(i * alpha), Math.Sin(i * alpha), 0);
             }
