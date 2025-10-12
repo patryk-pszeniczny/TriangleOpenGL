@@ -146,14 +146,11 @@ namespace Solid
         }
         void DrawSphere()
         {
-            int stacks = 24;
-            int slices = 48; 
-            double r = 1.0;
-
-            for (int i = 0; i < stacks; i++)
+            int n = 20;
+            for (int h = 0; h < n; h++)
             {
-                double phi1 = Math.PI * (-0.5 + (double)i / stacks);
-                double phi2 = Math.PI * (-0.5 + (double)(i + 1) / stacks);
+                double phi1 = Math.PI * (-0.5 + (double)h / n);
+                double phi2 = Math.PI * (-0.5 + (double)(h + 1) / n);
 
                 double y1 = Math.Sin(phi1);
                 double y2 = Math.Sin(phi2);
@@ -161,9 +158,9 @@ namespace Solid
                 double rc2 = Math.Cos(phi2);
 
                 OpenGL.glBegin(OpenGL.GL_TRIANGLE_STRIP);
-                for (int j = 0; j <= slices; j++)
+                for (int w = 0; w <= n * 2; w++)
                 {
-                    double theta = 2.0 * Math.PI * j / slices;
+                    double theta = Math.PI * w / n;
                     double ct = Math.Cos(theta);
                     double st = Math.Sin(theta);
 
@@ -172,8 +169,8 @@ namespace Solid
                     double x2 = rc2 * ct;
                     double z2 = rc2 * st;
 
-                    OpenGL.glVertex3d(r * x1, r * y1, r * z1);
-                    OpenGL.glVertex3d(r * x2, r * y2, r * z2);
+                    OpenGL.glVertex3d(x1, y1, z1);
+                    OpenGL.glVertex3d(x2, y2, z2);
                 }
                 OpenGL.glEnd();
             }
